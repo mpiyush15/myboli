@@ -1,0 +1,118 @@
+'use client';
+
+import { useState } from 'react';
+
+const courses = [
+  { name: 'मराठी', english: 'Marathi', detail: 'Build strong language foundations, grammar, writing skills and confidence in expression.', tag: 'Language mastery', symbol: 'अ' },
+  { name: 'संस्कृत', english: 'Sanskrit', detail: 'Understand the language through structured lessons, grammar, meaning and guided practice.', tag: 'Classical language', symbol: 'ॐ' },
+];
+
+const benefits = [
+  ['26+ वर्षांचा अनुभव', 'More than 26 years of dedicated teaching experience and academic guidance.'],
+  ['समर्पित शिक्षकवर्ग', 'Focused guidance from dedicated faculty who understand language learning.'],
+  ['विशेष भाषा कार्यक्रम', 'Specialised Marathi and Sanskrit programmes designed for school students.'],
+  ['नियमित सराव व मार्गदर्शन', 'Structured learning, practice and support to help students progress with confidence.'],
+];
+
+export default function MyboliLandingPage() {
+  const [mode, setMode] = useState('Any mode');
+  const [submitted, setSubmitted] = useState(false);
+
+  return (
+    <main className="min-h-screen overflow-hidden bg-[#f7f5ee] text-[#183b32] selection:bg-[#d9a441] selection:text-[#183b32]">
+      <style jsx global>{`
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+        html { scroll-behavior: smooth; }
+        body { font-family: 'DM Sans', sans-serif; }
+        .devanagari { font-family: 'Noto Serif Devanagari', serif; }
+        .display { font-family: 'Playfair Display', serif; }
+      `}</style>
+
+      <header className="relative z-20 border-b border-[#183b32]/10 bg-[#f7f5ee]/95">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+          <a href="#home" className="flex items-center gap-3" aria-label="MYBOLI home">
+            <span className="devanagari flex h-11 w-11 items-center justify-center rounded-full border border-[#c89b45]/60 bg-[#183b32] text-2xl text-[#f7f5ee]">म</span>
+            <span className="leading-tight"><span className="display block text-xl font-bold tracking-[0.14em]">MYBOLI</span><span className="text-[9px] font-semibold tracking-[0.24em] text-[#9b7738]">COACHING CLASSES</span></span>
+          </a>
+          <nav className="hidden items-center gap-8 text-sm font-medium text-[#36564d] md:flex">
+            <a className="transition hover:text-[#b17d27]" href="#about">About</a>
+            <a className="transition hover:text-[#b17d27]" href="#courses">Courses</a>
+            <a className="transition hover:text-[#b17d27]" href="#why-myboli">Why MYBOLI</a>
+            <a className="transition hover:text-[#b17d27]" href="#learning">Learning modes</a>
+          </nav>
+          <a href="#enquiry" className="rounded-full bg-[#c99a43] px-5 py-2.5 text-xs font-bold tracking-wide text-[#183b32] transition hover:bg-[#d9ad61]">ENQUIRE NOW <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+
+      <section id="home" className="relative">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_82%_30%,rgba(201,154,67,0.14),transparent_28%),radial-gradient(circle_at_5%_85%,rgba(24,59,50,0.06),transparent_30%)]" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-16 lg:grid-cols-[1.08fr_.92fr] lg:px-8 lg:pb-28 lg:pt-24">
+          <div className="max-w-2xl">
+            <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-[#c99a43]/50 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#8c692e]"><span className="h-1.5 w-1.5 rounded-full bg-[#c99a43]" /> Akola's language learning destination</div>
+            <p className="devanagari mb-5 text-lg font-medium text-[#a77a31]">भाषेवर प्रभुत्व, यशाकडे वाटचाल!</p>
+            <h1 className="devanagari max-w-2xl text-5xl font-semibold leading-[1.2] tracking-tight sm:text-6xl lg:text-[4.4rem]">मराठी आणि संस्कृतचा <span className="text-[#b17d27]">भक्कम पाया.</span></h1>
+            <p className="mt-7 max-w-xl text-base leading-8 text-[#5d6d64]">Give your child the confidence to understand, learn and excel in languages. Specialised Marathi and Sanskrit coaching for Classes 8, 9 and 10 — with the trust of 26+ years of teaching experience.</p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <a href="#enquiry" className="rounded-full bg-[#183b32] px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-[#183b32]/10 transition hover:-translate-y-0.5 hover:bg-[#245344]">Explore Admissions <span className="ml-2">↗</span></a>
+              <a href="#courses" className="rounded-full border border-[#183b32]/25 px-7 py-4 text-sm font-semibold text-[#183b32] transition hover:bg-white">Explore Courses</a>
+            </div>
+            <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-[#183b32]/10 pt-7">
+              <div><div className="display text-3xl font-semibold">26<span className="text-[#b17d27]">+</span></div><div className="mt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#7a887f]">Years of experience</div></div>
+              <div className="h-10 w-px bg-[#183b32]/15" />
+              <div><div className="devanagari text-2xl font-semibold">मराठी • संस्कृत</div><div className="mt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#7a887f]">Specialised programmes</div></div>
+            </div>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-[540px]">
+            <div className="absolute -right-4 -top-5 h-32 w-32 rounded-full border border-[#c99a43]/40" />
+            <div className="absolute -bottom-5 -left-5 h-40 w-40 rounded-full border border-[#183b32]/15" />
+            <div className="relative overflow-hidden rounded-t-[48%] rounded-b-[12px] border-[9px] border-white bg-[#e9e4d6] shadow-2xl shadow-[#183b32]/10">
+              <div className="flex aspect-[4/5] flex-col items-center justify-center bg-[linear-gradient(145deg,#e9e4d6,#d9d1bd)] px-8 text-center">
+                <span className="mb-5 text-xs font-bold uppercase tracking-[0.28em] text-[#8b6b35]">The beauty of language</span>
+                <div className="devanagari text-[8.5rem] leading-none text-[#183b32]">अक्षर</div>
+                <div className="my-7 h-px w-20 bg-[#c99a43]" />
+                <p className="devanagari text-2xl leading-relaxed text-[#36564d]">शब्दातून ज्ञानाकडे<br />ज्ञानातून यशाकडे</p>
+                <span className="mt-8 text-[10px] font-semibold tracking-[0.25em] text-[#8b6b35]">LEARN • UNDERSTAND • EXCEL</span>
+              </div>
+            </div>
+            <div className="absolute -bottom-4 right-2 rounded-xl bg-[#183b32] px-6 py-4 text-white shadow-xl sm:-right-8"><div className="display text-3xl font-semibold text-[#e0b765]">26+</div><div className="text-[9px] font-bold uppercase tracking-[0.17em] text-white/75">Years of teaching</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" className="bg-[#183b32] py-16 text-[#f7f5ee] lg:py-20">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 lg:grid-cols-[.7fr_1.3fr] lg:items-center lg:px-8">
+          <div><p className="text-xs font-bold uppercase tracking-[0.22em] text-[#d6ad63]">A legacy of learning</p><h2 className="devanagari mt-4 text-4xl leading-tight sm:text-5xl">शिक्षणाचा अनुभव.<br /><span className="text-[#d6ad63]">यशाचा विश्वास.</span></h2></div>
+          <div className="border-l border-white/20 pl-7 lg:pl-12"><p className="text-lg leading-8 text-white/80">At MYBOLI Coaching Classes, we believe language is more than a subject — it is the foundation of expression, understanding and confidence. With over 26 years of teaching experience, we help students build a deeper connection with Marathi and Sanskrit through focused teaching and dedicated guidance.</p><p className="devanagari mt-5 text-lg text-[#d6ad63]">प्रत्येक विद्यार्थ्याच्या प्रगतीसाठी समर्पित.</p></div>
+        </div>
+      </section>
+
+      <section id="courses" className="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
+        <div className="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p className="text-xs font-bold uppercase tracking-[0.22em] text-[#a77a31]">Our programmes</p><h2 className="devanagari mt-3 text-4xl font-semibold sm:text-5xl">भाषा शिक्षण, नव्या दृष्टिकोनातून.</h2></div><p className="max-w-md text-sm leading-7 text-[#68776e]">Specialised coaching designed for students of Classes 8, 9 and 10 — Maharashtra State Board.</p></div>
+        <div className="grid gap-5 md:grid-cols-2">
+          {courses.map((course, i) => <article key={course.english} className="group relative overflow-hidden rounded-2xl border border-[#183b32]/10 bg-[#fffefa] p-8 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-[#183b32]/[0.07] sm:p-10"><div className="absolute -right-4 -top-10 text-[11rem] leading-none text-[#183b32]/[0.035] transition group-hover:text-[#c99a43]/10">{course.symbol}</div><div className="relative"><span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#a77a31]">0{i + 1} / {course.tag}</span><div className="devanagari mt-7 text-5xl font-semibold">{course.name}</div><div className="display mt-2 text-sm tracking-[0.18em] text-[#9b7738]">{course.english}</div><p className="mt-6 max-w-md text-sm leading-7 text-[#68776e]">{course.detail}</p><div className="mt-8 flex items-center justify-between border-t border-[#183b32]/10 pt-5"><span className="text-xs font-semibold text-[#36564d]">Classes 8 · 9 · 10</span><a href="#enquiry" className="text-sm font-bold text-[#a77a31] transition group-hover:translate-x-1">Enquire ↗</a></div></div></article>)}
+        </div>
+      </section>
+
+      <section id="why-myboli" className="bg-[#eeece2] py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8"><div className="max-w-2xl"><p className="text-xs font-bold uppercase tracking-[0.22em] text-[#a77a31]">The MYBOLI difference</p><h2 className="devanagari mt-3 text-4xl font-semibold sm:text-5xl">फक्त शिकवणं नाही,<br />प्रगती घडवणं.</h2></div>
+          <div className="mt-12 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">{benefits.map(([title, body], i) => <div key={title} className="border-t border-[#183b32]/20 pt-5"><span className="display text-3xl text-[#c99a43]">0{i + 1}</span><h3 className="devanagari mt-5 text-xl font-semibold">{title}</h3><p className="mt-3 text-sm leading-7 text-[#68776e]">{body}</p></div>)}</div>
+        </div>
+      </section>
+
+      <section id="learning" className="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-24">
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center"><div><p className="text-xs font-bold uppercase tracking-[0.22em] text-[#a77a31]">Flexible learning</p><h2 className="devanagari mt-3 text-4xl font-semibold sm:text-5xl">शिकण्याची पद्धत<br />तुमच्या सोयीनुसार.</h2><p className="mt-6 max-w-lg text-sm leading-8 text-[#68776e]">Choose the learning environment that works best for your child. MYBOLI offers both online and offline coaching options for students in and beyond Akola.</p></div>
+          <div className="grid gap-4 sm:grid-cols-2"><div className="rounded-2xl bg-[#183b32] p-8 text-white"><span className="text-3xl">⌂</span><h3 className="devanagari mt-7 text-2xl">ऑफलाइन वर्ग</h3><p className="mt-3 text-sm leading-7 text-white/70">In-person classroom learning in Akola with direct faculty interaction.</p><a href="#enquiry" className="mt-7 inline-block text-xs font-bold tracking-wide text-[#e0b765]">ENQUIRE FOR OFFLINE ↗</a></div><div className="rounded-2xl border border-[#183b32]/15 bg-[#fffefa] p-8"><span className="text-3xl">◎</span><h3 className="devanagari mt-7 text-2xl">ऑनलाइन वर्ग</h3><p className="mt-3 text-sm leading-7 text-[#68776e]">Learn from wherever you are with convenient online coaching.</p><a href="#enquiry" className="mt-7 inline-block text-xs font-bold tracking-wide text-[#a77a31]">ENQUIRE FOR ONLINE ↗</a></div></div>
+        </div>
+      </section>
+
+      <section id="enquiry" className="bg-[#183b32] py-20 text-white lg:py-24">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[.85fr_1.15fr] lg:px-8"><div><p className="text-xs font-bold uppercase tracking-[0.22em] text-[#d6ad63]">Admissions & enquiries</p><h2 className="devanagari mt-4 text-4xl font-semibold leading-tight sm:text-5xl">तुमच्या उज्ज्वल<br /><span className="text-[#d6ad63]">भविष्यासाठी</span> आजच सुरुवात करा.</h2><p className="mt-6 max-w-md text-sm leading-8 text-white/70">Tell us a little about the student. Our team can help you understand the right programme and learning option.</p><div className="mt-9 space-y-3 text-sm text-white/75"><p><span className="mr-3 text-[#d6ad63]">✦</span> Marathi & Sanskrit coaching</p><p><span className="mr-3 text-[#d6ad63]">✦</span> Classes 8, 9 and 10</p><p><span className="mr-3 text-[#d6ad63]">✦</span> Online & offline learning</p><p><span className="mr-3 text-[#d6ad63]">✦</span> Akola, Maharashtra</p></div></div>
+          <form className="rounded-2xl bg-[#f7f5ee] p-6 text-[#183b32] sm:p-9" onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }}><h3 className="devanagari text-2xl font-semibold">प्रवेश चौकशी</h3><p className="mt-2 text-xs text-[#68776e]">Admission enquiry form</p><div className="mt-7 grid gap-5 sm:grid-cols-2"><label className="text-xs font-semibold">Parent / Student name<input required className="mt-2 w-full rounded-lg border border-[#183b32]/15 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#c99a43]" placeholder="Enter full name" /></label><label className="text-xs font-semibold">Mobile number<input required type="tel" pattern="[0-9+() -]{10,}" className="mt-2 w-full rounded-lg border border-[#183b32]/15 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#c99a43]" placeholder="Enter mobile number" /></label><label className="text-xs font-semibold">Student's class<select required defaultValue="" className="mt-2 w-full rounded-lg border border-[#183b32]/15 bg-white px-4 py-3 text-sm outline-none focus:border-[#c99a43]"><option value="" disabled>Select class</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></label><label className="text-xs font-semibold">Interested in<select required defaultValue="" className="mt-2 w-full rounded-lg border border-[#183b32]/15 bg-white px-4 py-3 text-sm outline-none focus:border-[#c99a43]"><option value="" disabled>Select subject</option><option>Marathi</option><option>Sanskrit</option><option>Both Marathi & Sanskrit</option></select></label></div><div className="mt-5"><span className="text-xs font-semibold">Preferred learning mode</span><div className="mt-3 flex flex-wrap gap-2">{['Any mode', 'Offline', 'Online'].map(x => <button type="button" key={x} onClick={() => setMode(x)} className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${mode === x ? 'border-[#183b32] bg-[#183b32] text-white' : 'border-[#183b32]/20 hover:border-[#c99a43]'}`}>{x}</button>)}</div></div><button type="submit" className="mt-7 w-full rounded-full bg-[#c99a43] px-6 py-4 text-sm font-bold text-[#183b32] transition hover:bg-[#d9ad61]">Submit enquiry ↗</button>{submitted && <p className="mt-4 text-xs font-semibold text-[#28704e]">Thank you! Please connect your enquiry form to WhatsApp or your CRM to receive submissions.</p>}<p className="mt-4 text-center text-[10px] leading-5 text-[#849087]">By submitting, you agree to be contacted by MYBOLI Coaching Classes regarding admissions.</p></form>
+        </div>
+      </section>
+
+      <footer className="bg-[#102a24] py-8 text-white/65"><div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 text-center sm:flex-row sm:text-left lg:px-8"><a href="#home" className="display text-lg font-bold tracking-[0.16em] text-white">MYBOLI</a><p className="text-xs">© {new Date().getFullYear()} MYBOLI Coaching Classes. All rights reserved.</p><p className="text-xs">Marathi & Sanskrit Coaching · Akola</p></div></footer>
+    </main>
+  );
+}
