@@ -1,0 +1,15 @@
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'CBSE Class 10 Online Sanskrit Crash Course (2026–27) | MYBOLI Coaching Classes',
+  description:
+    '45-Day Online Sanskrit Crash Course (15 Dec – 30 Jan) for CBSE Class 10 Board Exam 2026–27. Complete coverage of व्याकरणम्, रचनात्मक लेखनम् & पद्यांश with live classes, recordings, PDF notes, and weekly mock tests.',
+};
+
+export default function CbseCrashCourseLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return children;
+}

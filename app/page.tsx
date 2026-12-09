@@ -18,8 +18,8 @@ const heroBanners = [
 ];
 
 export default function MyboliLandingPage() {
-  const course = coursesData[0];
   const [currentBanner, setCurrentBanner] = useState(0);
+  const [selectedCourse, setSelectedCourse] = useState(coursesData[0].title);
   const [submitted, setSubmitted] = useState(false);
 
   // Auto-advance banner every 5 seconds
@@ -49,14 +49,15 @@ export default function MyboliLandingPage() {
             </span>
             <div>
               <span className="text-lg font-black tracking-tight text-slate-900">MYBOLI</span>
-              <span className="block text-[10px] font-semibold tracking-wider text-slate-500 uppercase">
-                Coaching Classes • Akola
+              <span className="block text-[11px] font-medium text-slate-500">
+                Coaching Classes · Akola
               </span>
             </div>
           </Link>
 
           <nav className="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex">
-            <a href="#course" className="hover:text-red-700 transition">Course Details</a>
+            <a href="#course" className="hover:text-red-700 transition">Courses</a>
+            <Link href="/cbse-sanskrit-crash-course" className="hover:text-red-700 transition">CBSE Crash Course</Link>
             <a href="#why-myboli" className="hover:text-red-700 transition">Why MYBOLI</a>
             <a href="#enquiry" className="hover:text-red-700 transition">Admissions</a>
           </nav>
@@ -180,88 +181,96 @@ export default function MyboliLandingPage() {
         </div>
       </section>
 
-      {/* Featured Course Centered Small Card */}
-      <section id="course" className="border-b border-slate-200 py-12 bg-white">
+      {/* Featured Courses Centered Compact Grid */}
+      <section id="course" className="border-b border-slate-200 py-14 bg-white">
         <div className="mx-auto max-w-5xl px-6">
-          <div className="text-center max-w-xl mx-auto mb-8">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-red-700">
-              Academic Course
+          <div className="text-center max-w-xl mx-auto mb-9">
+            <span className="text-xs font-semibold text-red-700">
+              Academic courses
             </span>
             <h2 className="text-xl font-bold text-slate-900 sm:text-2xl mt-0.5">
-              Course Details
+              Courses Offered
             </h2>
             <p className="text-xs text-slate-500 mt-1">
-              Click below to view full video modules & curriculum
+              Select a programme to inspect full syllabus, schedule, and enrollment details
             </p>
           </div>
 
-          {/* Small Compact Grid Card - Centered */}
-          <div className="flex justify-center">
-            <div className="group w-full max-w-[320px] rounded-xl border border-slate-200 bg-white overflow-hidden shadow-xs hover:shadow-md hover:border-red-600 transition-all duration-200">
-              {/* Compact Thumbnail */}
-              <div className="relative aspect-video w-full overflow-hidden bg-slate-100">
-                <img
-                  src={course.image}
-                  alt={course.title}
-                  className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                
-                {/* Badges */}
-                <div className="absolute top-2 left-2">
-                  <span className="rounded bg-slate-900/85 backdrop-blur-xs px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
-                    {course.badge}
-                  </span>
-                </div>
+          {/* Centered Compact Grid Cards */}
+          <div className="flex flex-wrap justify-center gap-6">
+            {coursesData.map((item) => (
+              <div
+                key={item.id}
+                className="group flex w-full max-w-[320px] flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs transition-all duration-200 hover:border-red-600 hover:shadow-md"
+              >
+                <div>
+                  {/* Compact Thumbnail */}
+                  <div className="relative aspect-video w-full overflow-hidden bg-slate-100">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                    />
 
-                <div className="absolute top-2 right-2">
-                  <span className="rounded bg-red-700/90 backdrop-blur-xs px-2 py-0.5 text-[9px] font-mono font-bold text-white">
-                    {course.code}
-                  </span>
-                </div>
-              </div>
+                    {/* Badges */}
+                    <div className="absolute top-2 left-2">
+                      <span className="rounded bg-slate-900/85 px-2 py-0.5 text-[10px] font-semibold text-white">
+                        {item.badge}
+                      </span>
+                    </div>
 
-              {/* Compact Card Body */}
-              <div className="p-4">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-red-700 block">
-                  {course.category}
-                </span>
+                    <div className="absolute top-2 right-2">
+                      <span className="rounded bg-red-700/90 px-2 py-0.5 font-mono text-[9px] font-bold text-white">
+                        {item.code}
+                      </span>
+                    </div>
+                  </div>
 
-                <h3 className="text-base font-bold text-slate-900 mt-0.5 group-hover:text-red-700 transition">
-                  {course.title}
-                </h3>
+                  {/* Compact Card Body */}
+                  <div className="p-4 pb-0">
+                    <span className="block text-[11px] font-semibold text-red-700">
+                      {item.category}
+                    </span>
 
-                <p className="text-xs font-semibold text-slate-600 mt-0.5">
-                  {course.subtitle}
-                </p>
+                    <h3 className="mt-0.5 text-base font-bold text-slate-900 transition group-hover:text-red-700">
+                      {item.title}
+                    </h3>
 
-                {/* Quick Meta Pills */}
-                <div className="mt-3 flex flex-wrap gap-1.5 text-[11px]">
-                  <span className="rounded bg-slate-100 px-2 py-0.5 font-medium text-slate-700">
-                    ⏱ 2 Days
-                  </span>
-                  <span className="rounded bg-slate-100 px-2 py-0.5 font-medium text-slate-700">
-                    📹 4 Videos
-                  </span>
-                  <span className="rounded bg-slate-100 px-2 py-0.5 font-medium text-slate-700">
-                    📄 Notes & Quiz
-                  </span>
+                    <p className="mt-0.5 text-xs font-medium text-slate-600">
+                      {item.subtitle}
+                    </p>
+
+                    {/* Quick Meta Pills */}
+                    <div className="mt-3 flex flex-wrap gap-1.5 text-[11px]">
+                      {item.quickMeta.map((meta) => (
+                        <span
+                          key={meta}
+                          className="rounded bg-slate-100 px-2 py-0.5 font-medium text-slate-700"
+                        >
+                          {meta}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
 
                 {/* Action Link Button */}
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-slate-500">
-                    Classes 8, 9 & 10
-                  </span>
+                <div className="p-4">
+                  <div className="flex items-center justify-between border-t border-slate-100 pt-3">
+                    <span className="text-[11px] font-semibold text-slate-500">
+                      {item.targetClasses}
+                    </span>
 
-                  <Link
-                    href={`/courses/${course.id}`}
-                    className="rounded-md bg-red-700 hover:bg-red-800 px-3 py-1.5 text-xs font-semibold text-white transition-colors"
-                  >
-                    View Details →
-                  </Link>
+                    <Link
+                      href={item.href}
+                      className="rounded-md bg-red-700 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-red-800"
+                    >
+                      View Details →
+                    </Link>
+                  </div>
                 </div>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -270,7 +279,7 @@ export default function MyboliLandingPage() {
       <section id="why-myboli" className="border-b border-slate-200 py-14 bg-slate-50/60">
         <div className="mx-auto max-w-6xl px-6">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-semibold uppercase tracking-wider text-red-700">
+            <span className="text-xs font-semibold text-red-700">
               Our USP
             </span>
             <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl mt-1">
@@ -347,13 +356,19 @@ export default function MyboliLandingPage() {
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                  Course Selected
+                  Course Selected *
                 </label>
-                <input
-                  readOnly
-                  value="2-Day Sanskrit Booster (MB-SAN-BST)"
-                  className="w-full rounded-md border border-slate-200 bg-slate-100 px-3.5 py-2.5 text-base sm:text-sm font-semibold text-slate-800 outline-none"
-                />
+                <select
+                  value={selectedCourse}
+                  onChange={(e) => setSelectedCourse(e.target.value)}
+                  className="w-full rounded-md border border-slate-200 bg-white px-3.5 py-2.5 text-base sm:text-sm font-medium text-slate-900 outline-none focus:border-red-700 transition"
+                >
+                  {coursesData.map((c) => (
+                    <option key={c.id} value={c.title}>
+                      {c.title} ({c.code})
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div>

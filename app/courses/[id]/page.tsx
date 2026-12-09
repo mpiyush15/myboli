@@ -16,7 +16,7 @@ interface VideoItem {
 const boosterVideos: VideoItem[] = [
   {
     id: 1,
-    day: 'DAY 1',
+    day: 'Day 1',
     title: 'वर्णमाला, अनुस्वार नियम & व्याकरण पाया',
     duration: '35 mins',
     topics: ['वर्णमाला – Quick Revision', 'अनुस्वार नियम (Pronunciation & Writing)', 'Common grammatical mistakes'],
@@ -24,7 +24,7 @@ const boosterVideos: VideoItem[] = [
   },
   {
     id: 2,
-    day: 'DAY 1',
+    day: 'Day 1',
     title: 'अव्यय & शब्दरूप – Easy Learning Tricks',
     duration: '40 mins',
     topics: ['अव्यय – Most repeated exam words', 'शब्दरूप – Memory tricks & declension tables', 'Day 1 Practice Worksheet & Online MCQ Test'],
@@ -32,7 +32,7 @@ const boosterVideos: VideoItem[] = [
   },
   {
     id: 3,
-    day: 'DAY 2',
+    day: 'Day 2',
     title: 'धातुरूप & सन्धि – High-Scoring Concepts',
     duration: '45 mins',
     topics: ['धातुरूप – Tenses, conjugations and tables', 'सन्धि – Core identification rules with examples', 'Board question patterns'],
@@ -40,7 +40,7 @@ const boosterVideos: VideoItem[] = [
   },
   {
     id: 4,
-    day: 'DAY 2',
+    day: 'Day 2',
     title: 'वाक्यरचना & Board Pattern Final Practice',
     duration: '50 mins',
     topics: ['वाक्यरचना – Sentence construction guidelines', 'High-weightage Board exam questions', 'Final Comprehensive Online Test'],
@@ -187,8 +187,8 @@ export default function CourseDetailPage({ params }: { params: Promise<{ id: str
             <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-red-700">
-                    Course Curriculum
+                  <span className="text-xs font-semibold text-red-700">
+                    Course curriculum
                   </span>
                   <h2 className="text-base font-bold text-slate-900 mt-0.5">
                     Video Lessons (4 Sessions)
@@ -263,8 +263,8 @@ export default function CourseDetailPage({ params }: { params: Promise<{ id: str
                       {/* Dropdown Content (Compact, No Extra Details) */}
                       {isOpen && (
                         <div className="ml-0 sm:ml-39.5 mt-2 rounded-md bg-slate-50 p-3 text-xs text-slate-700 border border-slate-200/80">
-                          <span className="font-semibold text-slate-900 block mb-1 text-[11px] uppercase tracking-wider text-slate-500">
-                            Topics Covered:
+                          <span className="font-semibold text-slate-700 block mb-1 text-xs">
+                            Topics covered:
                           </span>
                           <ul className="space-y-1 text-slate-600">
                             {vid.topics.map((t) => (
@@ -329,8 +329,8 @@ export default function CourseDetailPage({ params }: { params: Promise<{ id: str
           {/* Right Sidebar - Application Box */}
           <div className="space-y-6">
             <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                Course Summary
+              <h3 className="text-xs font-semibold text-slate-700">
+                Course summary
               </h3>
 
               <div className="mt-3 divide-y divide-slate-100 text-xs">
