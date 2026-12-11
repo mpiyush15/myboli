@@ -32,3 +32,33 @@ export function buildWhatsAppEnquiryUrl(data: WhatsAppEnquiryData): string {
 
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
 }
+
+export interface CampBookingData {
+  studentName: string;
+  phone: string;
+  schoolName?: string;
+  medium?: string;
+}
+
+export function buildCampWhatsAppUrl(data: CampBookingData): string {
+  const lines = [
+    'Hello MYBOLI Coaching Classes,',
+    'I would like to book a seat for MISSION SSC - 2027 · PRAYAS Level 2 Camp (The Board Mastery Series):',
+    '',
+    'Camp Dates: 13th & 20th December 2026 (Sundays), 2 PM to 5 PM',
+    'Venue: MYBOLI Coaching Classes, Akola',
+    'Fee Offer: Early-Bird ₹1,000/- (Book by 11th Dec; Regular ₹1,500/-)',
+    '',
+    `Student Name: ${data.studentName.trim()}`,
+    `Mobile Number: ${data.phone.trim()}`,
+  ];
+
+  if (data.schoolName?.trim()) {
+    lines.push(`School Name: ${data.schoolName.trim()}`);
+  }
+  if (data.medium?.trim()) {
+    lines.push(`Board / Medium: ${data.medium.trim()}`);
+  }
+
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+}

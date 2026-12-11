@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import SiteHeader from '@/components/SiteHeader';
 import { buildWhatsAppEnquiryUrl, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from '@/lib/whatsapp';
 
 const posters = [
@@ -170,43 +170,8 @@ export default function CbseCrashCoursePage() {
 
   return (
     <main className="min-h-screen bg-white text-slate-900">
-      {/* Sticky Header */}
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-6">
-          <Link href="/" className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-md bg-red-700 text-lg font-bold text-white">
-              म
-            </span>
-            <div>
-              <span className="text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
-                MYBOLI
-              </span>
-              <span className="block text-[11px] font-medium text-slate-500">
-                Coaching Classes · Akola
-              </span>
-            </div>
-          </Link>
-
-          <nav className="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex">
-            <a href="#syllabus" className="transition hover:text-red-700">
-              Syllabus
-            </a>
-            <a href="#included" className="transition hover:text-red-700">
-              What you get
-            </a>
-            <a href="#roadmap" className="transition hover:text-red-700">
-              45-day plan
-            </a>
-          </nav>
-
-          <a
-            href="#enroll"
-            className="rounded-md bg-red-700 px-4 py-2 text-xs font-semibold text-white transition hover:bg-red-800"
-          >
-            Book Admission
-          </a>
-        </div>
-      </header>
+      {/* Shared Sticky Header */}
+      <SiteHeader />
 
       {/* Hero Section */}
       <section className="border-b border-slate-200 bg-white py-10 sm:py-14">

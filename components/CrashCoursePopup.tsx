@@ -2,14 +2,21 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 const STORAGE_KEY = 'myboli_cbse_crash_course_popup_ts';
 const COOLDOWN_MS = 10 * 60 * 1000; // 10 minutes
 
 export default function CrashCoursePopup() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
+    // Only show the CBSE Crash Course popup on the main page, not on the SSC PRAYAS Camp page
+    if (pathname?.startsWith('/camp')) {
+      return;
+    }
+
     try {
       const now = Date.now();
       const lastShownRaw = window.localStorage.getItem(STORAGE_KEY);
@@ -22,7 +29,7 @@ export default function CrashCoursePopup() {
     } catch {
       setOpen(true);
     }
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
