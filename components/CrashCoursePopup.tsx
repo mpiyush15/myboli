@@ -20,7 +20,6 @@ export default function CrashCoursePopup() {
         setOpen(true);
       }
     } catch {
-      // Fallback if storage is unavailable
       setOpen(true);
     }
   }, []);
@@ -58,7 +57,6 @@ export default function CrashCoursePopup() {
         onClick={(e) => e.stopPropagation()}
         className="relative flex max-h-[92vh] w-full max-w-[420px] flex-col overflow-hidden rounded-xl bg-white p-2 shadow-2xl"
       >
-        {/* Close Button */}
         <button
           type="button"
           onClick={() => setOpen(false)}
@@ -68,9 +66,8 @@ export default function CrashCoursePopup() {
           ✕
         </button>
 
-        {/* Poster Image */}
         <Link
-          href="/cbse-sanskrit-crash-course"
+          href="/#enroll"
           onClick={() => setOpen(false)}
           className="block overflow-hidden rounded-lg"
         >
@@ -81,7 +78,6 @@ export default function CrashCoursePopup() {
           />
         </Link>
 
-        {/* Clean Action Bar */}
         <div className="mt-2 flex items-center justify-between gap-2 px-1 pb-0.5">
           <button
             type="button"
@@ -91,11 +87,11 @@ export default function CrashCoursePopup() {
             Dismiss
           </button>
           <Link
-            href="/cbse-sanskrit-crash-course"
+            href="/#enroll"
             onClick={() => setOpen(false)}
             className="rounded-md bg-red-700 px-4 py-2 text-xs font-semibold text-white transition hover:bg-red-800"
           >
-            View course & enroll →
+            Book admission →
           </Link>
         </div>
       </div>

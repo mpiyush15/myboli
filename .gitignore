@@ -26,6 +26,9 @@ yarn-error.log*
 # Local env files
 .env*.local
 
+# Local runtime dashboard database (contains student/parent PII)
+/data/
+
 # Vercel
 .vercel
 
